@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ronald DJ – Git Mix</title>
+
+<style>
+body {
+    background: #000;
+    color: #0f0;
+    font-family: Arial;
+    padding: 20px;
+}
+.button {
+    padding: 10px 20px;
+    margin: 5px;
+    background: #000;
+    border: 2px solid #0f0;
+    color: #0f0;
+    cursor: pointer;
+    border-radius: 6px;
+}
+.progress-container {
+    position: relative;
+    width: 100%;
+    margin: 15px 0;
+}
+.progress-bar {
+    width: 100%;
+}
+.cue-marker {
+    position: absolute;
+    top: -5px;
+    width: 4px;
+    height: 20px;
+    background: yellow;
+    display: none;
+}
+.bpm-box {
+    color: #0f0;
+    margin: 10px 0 20px 0;
+    font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<h1>Ronald DJ – Git1 / Git2 Mixer</h1>
+<p>Two tracks with cue, scrubbing, and BPM view.</p>
+
+<!-- BPM -->
+<div class="bpm-box">
+    BPM A: <input id="bpmA" type="number" value="120" style="width:60px">  
+    BPM B: <input id="bpmB" type="number" value="120" style="width:60px">
+</div>
+
+<!-- TRACK A -->
+<h2>Track A – git1.mp3</h2>
+<button class="button" onclick="audioA.play()">▶ Play A</button>
+<button class="button" onclick="audioA.pause()">⏸ Pause A</button>
+<button class="button" onclick="setCueA()">🎯 Set Cue A</button>
+<button class="button" onclick="jumpCueA()">⏩ Jump Cue A</button>
+
+<div class="progress-container">
+    <input id="progressA" type="range" class="progress-bar" min="0" max="100" value="0">
+    <div id="cueMarkerA" class="cue-marker"></div>
+</div>
+
+<!-- TRACK B -->
+<h2>Track B – git2.mp3</h2>
+<button class="button" onclick="audioB.play()">▶ Play B</button>
+<button class="button" onclick="audioB.pause()">⏸ Pause B</button>
+<button class="button" onclick="setCueB()">🎯 Set Cue B</button>
+<button class="button" onclick="jumpCueB()">⏩ Jump Cue B</button>
+
+<div class="progress-container">
+    <input id="progressB" type="range" class="progress-bar" min="0" max="100" value="0">
+    <div id="cueMarkerB" class="cue-marker"></div>
+</div>
+
+<script>
+let audioA = new Audio("git1.mp3");
+let audioB = new Audio("git2.mp3");
+
+let progressA = document.getElementById("progressA");
+let progressB = document.getElementById("progressB");
+
+let cueA = 0, cueB = 0;
+
+let cueMarkerA = document.getElementById("cueMarkerA");
+let cueMarkerB = document.getElementById("cueMarkerB");
+
+// Update progress bars
+audioA.addEventListener("timeupdate", () => {
+    progressA.value = (audioA.currentTime / audioA.duration) * 100;
+});
+audioB.addEventListener("timeupdate", () => {
+    progressB.value = (audioB.currentTime / audioB.duration) * 100;
+});
+
+// Slider controls audio position
+progressA.addEventListener("input", () => {
+    audioA.currentTime = (progressA.value / 100) * audioA.duration;
+});
+progressB.addEventListener("input", () => {
+    audioB.currentTime = (progressB.value / 100) * audioB.duration;
+});
+
+// Cue A
+function setCueA() {
+    cueA = audioA.currentTime;
+    cueMarkerA.style.left = (cueA / audioA.duration) * 100 + "%";
+    cueMarkerA.style.display = "block";
+}
+function jumpCueA() {
+    audioA.currentTime = cueA;
+}
+
+// Cue B
+function setCueB() {
+    cueB = audioB.currentTime;
+    cueMarkerB.style.left = (cueB / audioB.duration) * 100 + "%";
+    cueMarkerB.style.display = "block";
+}
+function jumpCueB() {
+    audioB.currentTime = cueB;
+}
+</script>
+
+</body>
+</html>
